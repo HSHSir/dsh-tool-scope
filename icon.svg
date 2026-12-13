@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#1f2430"/>
+  <!-- 漏斗：象征着把大量工具收窄成少量 -->
+  <path d="M12 14h40L36 34v14l-8 4V34L12 14z" fill="none" stroke="#4c8dff" stroke-width="3.2"
+        stroke-linejoin="round"/>
+  <!-- 落下的一束：少量可用工具 -->
+  <circle cx="32" cy="54" r="2.6" fill="#34d399"/>
+  <circle cx="26" cy="58" r="1.6" fill="#34d399" opacity="0.7"/>
+  <circle cx="38" cy="58" r="1.6" fill="#34d399" opacity="0.7"/>
+</svg>

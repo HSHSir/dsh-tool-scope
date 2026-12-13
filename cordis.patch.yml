@@ -1,0 +1,15 @@
+# dsh-tool-scope 组合补丁
+#
+# 0.2.0 起本插件只靠「被 cordis.patch.yml 里的一行 insert 引进来」运行
+# （见 ~/.dsh/profiles/desktop/cordis.patch.yml 的 tool-scope 段），
+# 这里保留一份等价的最小行，方便把本插件加进 dsh.profile.bundles 时使用。
+#
+#   name 必须恰好是包名 dsh-tool-scope：
+#   浏览器半侧（按钮 + 弹层）只挂在说明符等于包名的那一行上，
+#   写成文件路径的话宿主半侧照常工作，但界面上不会出现「工具」按钮。
+- insert:
+    - id: tool-scope
+      name: dsh-tool-scope
+      config:
+        allowAgentControl: false   # true 才注册 tool_scope 工具，允许模型自己改开关
+        # mode: ondemand          # 只在 config.json 还没写过时生效；之后以界面开关为准

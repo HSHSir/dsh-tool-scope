@@ -1,0 +1,4 @@
+{
+  "title": "Tool switches",
+  "description": "Open the Tools button on the New Session row or the composer, then turn whole MCP groups or single tools off; disabled tools never enter the per-turn tools schema."
+}

@@ -1,0 +1,58 @@
+{
+  "name": "dsh-tool-scope",
+  "version": "0.3.2",
+  "description": "可视化工具开关 + 按需加载：手动关掉用不到的工具，或只留常驻核心、由模型用 tool_scope_load 现取，减小每轮请求的 tools schema 体积。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HSHSir/dsh-tool-scope.git"
+  },
+  "homepage": "https://github.com/HSHSir/dsh-tool-scope#readme",
+  "bugs": {
+    "url": "https://github.com/HSHSir/dsh-tool-scope/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=18.17.0",
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "license": "MIT",
+  "author": "HSHSir",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "tools",
+    "context",
+    "token-saver"
+  ]
+}
