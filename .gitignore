@@ -4,3 +4,4 @@ _backup/
 *.bak-*
 .DS_Store
 Thumbs.db
+*.tgz
