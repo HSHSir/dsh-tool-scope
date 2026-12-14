@@ -169,6 +169,35 @@ assert.equal(snapshot.json.ondemand.loadable, 3, 'loadable counts every non-core
 assert.equal(snapshot.json.ondemand.loaded, 1, 'one tool moved from loadable to loaded');
 assert.deepEqual(snapshot.json.coreGroups, ['builtin'], 'builtin is the default resident group');
 assert.deepEqual(snapshot.json.coreTools, [], 'no individual tool is pinned by default');
+assert.equal(
+  snapshot.json.tools.find((tool) => tool.name === 'pwsh').core,
+  true,
+  'snapshot exposes the absolute core state of every tool',
+);
+
+// 7b. 组整体常驻时，组内单个工具仍可切回按需（例外表 excludedCoreTools）
+const excepted = await call('POST', {
+  coreGroups: ['builtin'],
+  coreTools: [],
+  excludedCoreTools: ['pwsh'],
+});
+assert.equal(excepted.status, 200);
+assert.deepEqual(excepted.json.excludedCoreTools, ['pwsh'], 'the exception list is persisted and echoed back');
+assert.equal(excepted.json.ondemand.core, 1, 'read stays resident while pwsh opts out');
+assert.equal(
+  excepted.json.tools.find((tool) => tool.name === 'pwsh').core,
+  false,
+  'per-tool core state follows the exception, not the group',
+);
+assert.ok(restricted.at(-1).includes('pwsh'), 'the opted-out tool goes back into the deny mask');
+
+const restored = await call('POST', { excludedCoreTools: [] });
+assert.equal(restored.json.ondemand.core, 2, 'clearing the exception brings the tool back to resident');
+assert.equal(
+  restored.json.tools.find((tool) => tool.name === 'pwsh').core,
+  true,
+  'core state returns to true once the exception is cleared',
+);
 
 // 8. 关掉常驻组：除已加载的那个外全部藏起来
 const bare = await call('POST', { coreGroups: [], coreTools: [] });

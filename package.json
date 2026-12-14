@@ -1,6 +1,6 @@
 {
   "name": "dsh-tool-scope",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "可视化工具开关 + 按需加载：手动关掉用不到的工具，或只留常驻核心、由模型用 tool_scope_load 现取，减小每轮请求的 tools schema 体积。",
   "type": "module",
   "main": "lib/index.js",
